@@ -14,6 +14,7 @@ type Props = {
   onProfileToggle: () => void
   onMarkAllRead: () => void
   onNotificationClick: (notification: DeanNotification) => void
+  onNotificationsNavigate: () => void
   onNavigate: (page: Page) => void
   onLogout: () => void
 }
@@ -37,7 +38,10 @@ export default function Header(props: Props) {
             <div className="notification-panel">
               <div className="popover-header">
                 <h3>Уведомления</h3>
-                <button onClick={props.onMarkAllRead}>Прочитать все</button>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button onClick={props.onNotificationsNavigate}>Все уведомления</button>
+                  <button onClick={props.onMarkAllRead}>Прочитать все</button>
+                </div>
               </div>
               {!props.notificationsEnabled ? <p className="notifications-disabled">Уведомления деканата выключены в настройках аккаунта.</p> : <div className="notification-list">
                 {props.notifications.map((item) => (

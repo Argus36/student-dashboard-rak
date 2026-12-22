@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Переход личного кабинета</title>
+  </head>
+  <body>
+    <script>
+      var base = '/student-dashboard-rak/'
+      var path = window.location.pathname.slice(base.length)
+      var target = base + '?/' + path + window.location.search.replace('?', '&') + window.location.hash
+      window.location.replace(target)
+    </script>
+  </body>
+</html>

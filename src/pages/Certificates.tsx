@@ -1,6 +1,7 @@
 import { Check, Eye, Plus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { formatDate, workingDaysAfter, type CertificateRequest, type CertificateStatus } from '../data'
 import { mockApi } from '../services/mockApi'
 
@@ -26,8 +27,10 @@ const readStoredCertificates = (): CertificateRequest[] => {
 }
 
 export default function Certificates() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [certificates, setCertificates] = useState<CertificateRequest[]>(readStoredCertificates)
-  const [modalOpen, setModalOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(location.pathname === '/certificates/order')
   const [selected, setSelected] = useState<CertificateRequest | null>(null)
   const [name, setName] = useState(catalog[0])
   const [language, setLanguage] = useState('Русский')
@@ -36,6 +39,9 @@ export default function Certificates() {
   const [error, setError] = useState('')
 
   useEffect(() => localStorage.setItem(storageKey, JSON.stringify(certificates)), [certificates])
+  useEffect(() => {
+    setModalOpen(location.pathname === '/certificates/order')
+  }, [location.pathname])
 
   const createRequest = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -55,7 +61,7 @@ export default function Certificates() {
       purpose: purpose.trim(),
     }
     setCertificates((current) => [request, ...current])
-    setModalOpen(false)
+    navigate('/certificates')
     setPurpose('')
     setError('')
   }
@@ -70,7 +76,7 @@ export default function Certificates() {
     <section className="card certificates-card">
       <div className="card-header">
         <div><span className="eyebrow">Демонстрационные заявки · срок изготовления ориентировочный</span><h2>Мои справки</h2></div>
-        <button className="primary-button" onClick={() => setModalOpen(true)}><Plus size={17} /> Заказать справку</button>
+        <button className="primary-button" onClick={() => navigate('/certificates/order')}><Plus size={17} /> Заказать справку</button>
       </div>
       <div className="certificates-table">
         {certificates.length ? certificates.map((certificate) => (
@@ -85,9 +91,9 @@ export default function Certificates() {
       </div>
 
       {modalOpen && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setModalOpen(false) }}>
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) navigate('/certificates') }}>
           <form className="modal-card" onSubmit={createRequest} aria-labelledby="request-title">
-            <div className="modal-header"><div><span className="eyebrow">Новая заявка</span><h2 id="request-title">Заказать справку</h2></div><button type="button" className="icon-button" aria-label="Закрыть" onClick={() => setModalOpen(false)}><X size={18} /></button></div>
+            <div className="modal-header"><div><span className="eyebrow">Новая заявка</span><h2 id="request-title">Заказать справку</h2></div><button type="button" className="icon-button" aria-label="Закрыть" onClick={() => navigate('/certificates')}><X size={18} /></button></div>
             <label className="field">Тип справки<select value={name} onChange={(event) => setName(event.target.value)}>{catalog.map((item) => <option key={item}>{item}</option>)}</select></label>
             <div className="form-two-cols">
               <label className="field">Язык<select value={language} onChange={(event) => setLanguage(event.target.value)}><option>Русский</option><option>Английский</option></select></label>
@@ -96,7 +102,7 @@ export default function Certificates() {
             <label className="field">Место предоставления или назначение<input value={purpose} onChange={(event) => setPurpose(event.target.value)} placeholder="Например, по месту требования" /></label>
             <p className="form-note">В демонстрации срок изготовления — около 3 рабочих дней. Это не официальный срок РАК.</p>
             {error && <p className="form-error" role="alert">{error}</p>}
-            <div className="modal-actions"><button type="button" className="secondary-button" onClick={() => setModalOpen(false)}>Отмена</button><button type="submit" className="primary-button">Подтвердить заявку</button></div>
+            <div className="modal-actions"><button type="button" className="secondary-button" onClick={() => navigate('/certificates')}>Отмена</button><button type="submit" className="primary-button">Подтвердить заявку</button></div>
           </form>
         </div>
       )}
