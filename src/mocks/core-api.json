@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "apiVersion": "v1",
+    "source": "mock"
+  },
+  "students": {
+    "data": [
+      {
+        "id": "student-demo-1",
+        "firstName": "Андрей",
+        "lastName": "Морозов",
+        "middleName": "Сергеевич",
+        "groupId": "group-isip-23-1",
+        "email": "student@rak.demo"
+      }
+    ]
+  },
+  "groups": {
+    "data": [
+      {
+        "id": "group-isip-23-1",
+        "code": "ИСиП-23-1",
+        "specialtyCode": "09.02.07",
+        "specialtyName": "Информационные системы и программирование",
+        "course": 3,
+        "studyMode": "full-time"
+      }
+    ]
+  },
+  "schedule": {
+    "data": [
+      {
+        "id": "lesson-2026-12-23-0900-oop",
+        "groupId": "group-isip-23-1",
+        "disciplineId": "oop",
+        "teacherId": "teacher-ershov",
+        "date": "2026-12-23",
+        "startsAt": "09:00",
+        "endsAt": "10:30",
+        "room": "228",
+        "kind": "lecture"
+      }
+    ]
+  },
+  "attendance": {
+    "data": [
+      {
+        "id": "attendance-demo-1",
+        "studentId": "student-demo-1",
+        "scheduleId": "lesson-2026-12-23-0900-oop",
+        "date": "2026-12-23",
+        "status": "present"
+      }
+    ]
+  },
+  "grades": {
+    "data": [
+      {
+        "id": "grade-demo-1",
+        "studentId": "student-demo-1",
+        "disciplineId": "oop",
+        "teacherId": "teacher-ershov",
+        "value": 4,
+        "receivedAt": "2026-12-20",
+        "workType": "Лабораторная работа"
+      }
+    ]
+  }
+}

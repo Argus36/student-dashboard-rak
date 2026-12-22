@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "apiVersion": "v1",
+    "source": "mock",
+    "contractNote": "Proposed K2-08 extensions; not existing Core API endpoints."
+  },
+  "certificates": {
+    "data": [
+      {
+        "id": "RAK-2048",
+        "studentId": "student-demo-1",
+        "documentType": "Справка об обучении",
+        "status": "ready",
+        "submittedAt": "2026-12-10",
+        "estimatedReadyAt": "2026-12-15",
+        "readyAt": "2026-12-14",
+        "language": "Русский",
+        "deliveryFormat": "Электронный документ",
+        "purpose": "По месту требования"
+      }
+    ]
+  },
+  "notifications": {
+    "data": [
+      {
+        "id": "notification-demo-1",
+        "studentId": "student-demo-1",
+        "title": "Изменено расписание на четверг",
+        "body": "Проверьте расписание на указанную неделю.",
+        "publishedAt": "2026-12-23T08:30:00+03:00",
+        "target": {
+          "resource": "schedule",
+          "date": "2026-12-24"
+        }
+      }
+    ]
+  },
+  "support": {
+    "data": [
+      {
+        "id": "support-demo-1",
+        "studentId": "student-demo-1",
+        "sender": "assistant",
+        "body": "Демонстрационный ответ на вопрос о расписании.",
+        "sentAt": "2026-12-23T09:00:00+03:00",
+        "mode": "demo"
+      }
+    ]
+  }
+}
