@@ -39,7 +39,7 @@ export default function Sidebar({ page, open, onClose, onNavigate }: Props) {
         <div className="brand">
           <div className="brand-mark"><GraduationCap size={23} /></div>
           <span>РАК</span>
-          <button className="icon-button sidebar-close" aria-label="Закрыть меню" onClick={onClose}><X size={20} /></button>
+          <button type="button" className="icon-button sidebar-close" aria-label="Закрыть боковое меню" onClick={(event) => { event.stopPropagation(); onClose() }}><X size={20} /></button>
         </div>
         <nav className="nav-list" aria-label="Основная навигация">
           {items.map(renderItem)}

@@ -40,7 +40,20 @@ export default function App() {
   const [profile, setProfile] = useState<StudentProfile>(() => {
     const accountId = localStorage.getItem('rak-current-account')
     const account = demoAccounts.find((item) => item.id === accountId)
-    return account?.profile ?? readStored('rak-profile', initialProfile)
+    const savedProfile = readStored('rak-profile', initialProfile)
+    if (!account) return savedProfile
+    return {
+      ...savedProfile,
+      firstName: account.profile.firstName,
+      lastName: account.profile.lastName,
+      middleName: account.profile.middleName,
+      group: account.profile.group,
+      specialty: account.profile.specialty,
+      course: account.profile.course,
+      studyMode: account.profile.studyMode,
+      email: account.profile.email,
+      photo: savedProfile.photo,
+    }
   })
   const [settings, setSettings] = useState<StudentSettings>(() => readStored('rak-settings', initialSettings))
   const [selectedDate, setSelectedDate] = useState(todayKey)

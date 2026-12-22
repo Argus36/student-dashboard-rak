@@ -56,6 +56,21 @@ export const subjects = [
   { id: 'security', name: 'Информационная безопасность', teacher: 'Ирина Сергеевна Волкова' },
   { id: 'math', name: 'Математические методы', teacher: 'Елена Викторовна Орлова' },
   { id: 'english', name: 'Иностранный язык в профессиональной деятельности', teacher: 'Мария Андреевна Соколова' },
+  { id: 'law', name: 'Основы права', teacher: 'Елена Викторовна Орлова' },
+  { id: 'civil-law', name: 'Гражданское право', teacher: 'Ирина Сергеевна Волкова' },
+  { id: 'criminal-law', name: 'Уголовное право', teacher: 'Павел Викторович Орлов' },
+  { id: 'court', name: 'Судопроизводство', teacher: 'Дмитрий Константинович Ершов' },
+  { id: 'lawethics', name: 'Деловая этика юриста', teacher: 'Мария Андреевна Соколова' },
+  { id: 'baking', name: 'Технология кондитерских изделий', teacher: 'Наталья Романовна Кузнецова' },
+  { id: 'pastry', name: 'Практика кондитерского производства', teacher: 'Алексей Николаевич Морозов' },
+  { id: 'sanitation', name: 'Санитария и гигиена на производстве', teacher: 'Ирина Сергеевна Волкова' },
+  { id: 'organization', name: 'Организация производства', teacher: 'Павел Викторович Орлов' },
+  { id: 'decor', name: 'Декорирование кондитерских изделий', teacher: 'Мария Андреевна Соколова' },
+  { id: 'accounting', name: 'Бухгалтерский учёт', teacher: 'Елена Викторовна Орлова' },
+  { id: 'taxes', name: 'Налоги и налогообложение', teacher: 'Ирина Сергеевна Волкова' },
+  { id: 'finance', name: 'Финансы и кредит', teacher: 'Павел Викторович Орлов' },
+  { id: 'audit', name: 'Аудит', teacher: 'Дмитрий Константинович Ершов' },
+  { id: 'economics', name: 'Экономика организации', teacher: 'Наталья Романовна Кузнецова' },
 ]
 
 type ScheduleTemplateItem = {
@@ -70,12 +85,19 @@ const weeklyTemplates: ScheduleTemplateItem[][] = [
   [
     { day: 0, time: '09:00', subjectId: 'db', type: 'Лекция', room: '402' },
     { day: 0, time: '10:45', subjectId: 'web', type: 'Лабораторная', room: '215' },
+    { day: 0, time: '12:30', subjectId: 'english', type: 'Практика', room: '118' },
     { day: 1, time: '09:00', subjectId: 'algorithms', type: 'Практика', room: '310' },
     { day: 1, time: '10:45', subjectId: 'math', type: 'Лекция', room: '307' },
+    { day: 1, time: '12:30', subjectId: 'oop', type: 'Практика', room: '228' },
     { day: 2, time: '10:45', subjectId: 'web', type: 'Практика', room: '215' },
+    { day: 2, time: '12:30', subjectId: 'networks', type: 'Лекция', room: '216' },
     { day: 3, time: '09:00', subjectId: 'db', type: 'Лабораторная', room: '402' },
+    { day: 3, time: '10:45', subjectId: 'testing', type: 'Практика', room: '310' },
     { day: 4, time: '09:00', subjectId: 'algorithms', type: 'Лабораторная', room: '310' },
     { day: 4, time: '10:45', subjectId: 'math', type: 'Практика', room: '307' },
+    { day: 4, time: '12:30', subjectId: 'security', type: 'Лекция', room: '405' },
+    { day: 5, time: '09:00', subjectId: 'oop', type: 'Практика', room: '228' },
+    { day: 5, time: '10:45', subjectId: 'ui', type: 'Лабораторная', room: '215' },
   ],
   [
     { day: 0, time: '09:00', subjectId: 'os', type: 'Лекция', room: '405' },
@@ -95,6 +117,64 @@ const weeklyTemplates: ScheduleTemplateItem[][] = [
     { day: 3, time: '10:45', subjectId: 'testing', type: 'Практика', room: '215' },
     { day: 4, time: '09:00', subjectId: 'networks', type: 'Практика', room: '216' },
     { day: 4, time: '10:45', subjectId: 'ui', type: 'Лабораторная', room: '228' },
+  ],
+]
+
+const legalTemplates: ScheduleTemplateItem[][] = [
+  [
+    { day: 0, time: '09:00', subjectId: 'law', type: 'Лекция', room: '201' },
+    { day: 0, time: '10:45', subjectId: 'civil-law', type: 'Практика', room: '203' },
+    { day: 0, time: '12:30', subjectId: 'court', type: 'Практика', room: '205' },
+    { day: 1, time: '09:00', subjectId: 'criminal-law', type: 'Лекция', room: '201' },
+    { day: 1, time: '10:45', subjectId: 'court', type: 'Лабораторная', room: '205' },
+    { day: 1, time: '12:30', subjectId: 'lawethics', type: 'Практика', room: '204' },
+    { day: 2, time: '09:00', subjectId: 'civil-law', type: 'Лекция', room: '203' },
+    { day: 2, time: '10:45', subjectId: 'law', type: 'Практика', room: '201' },
+    { day: 2, time: '12:30', subjectId: 'english', type: 'Практика', room: '118' },
+    { day: 3, time: '09:00', subjectId: 'criminal-law', type: 'Практика', room: '204' },
+    { day: 3, time: '10:45', subjectId: 'court', type: 'Лекция', room: '205' },
+    { day: 4, time: '09:00', subjectId: 'civil-law', type: 'Практика', room: '203' },
+    { day: 4, time: '10:45', subjectId: 'lawethics', type: 'Практика', room: '204' },
+    { day: 5, time: '09:00', subjectId: 'criminal-law', type: 'Практика', room: '204' },
+  ],
+]
+
+const pastryTemplates: ScheduleTemplateItem[][] = [
+  [
+    { day: 0, time: '08:30', subjectId: 'baking', type: 'Лекция', room: 'Кухня 1' },
+    { day: 0, time: '10:15', subjectId: 'pastry', type: 'Лабораторная', room: 'Кухня 3' },
+    { day: 0, time: '12:00', subjectId: 'sanitation', type: 'Практика', room: '115' },
+    { day: 1, time: '08:30', subjectId: 'pastry', type: 'Лабораторная', room: 'Кухня 3' },
+    { day: 1, time: '10:15', subjectId: 'decor', type: 'Практика', room: 'Кухня 4' },
+    { day: 1, time: '12:00', subjectId: 'organization', type: 'Лекция', room: '108' },
+    { day: 2, time: '08:30', subjectId: 'baking', type: 'Практика', room: 'Кухня 1' },
+    { day: 2, time: '10:15', subjectId: 'decor', type: 'Лабораторная', room: 'Кухня 4' },
+    { day: 2, time: '12:00', subjectId: 'sanitation', type: 'Практика', room: '115' },
+    { day: 3, time: '08:30', subjectId: 'organization', type: 'Практика', room: '108' },
+    { day: 3, time: '10:15', subjectId: 'pastry', type: 'Лабораторная', room: 'Кухня 3' },
+    { day: 3, time: '12:00', subjectId: 'english', type: 'Практика', room: '118' },
+    { day: 4, time: '08:30', subjectId: 'decor', type: 'Практика', room: 'Кухня 4' },
+    { day: 4, time: '10:15', subjectId: 'baking', type: 'Лабораторная', room: 'Кухня 1' },
+    { day: 5, time: '09:00', subjectId: 'pastry', type: 'Лабораторная', room: 'Кухня 3' },
+  ],
+]
+
+const accountingTemplates: ScheduleTemplateItem[][] = [
+  [
+    { day: 0, time: '09:00', subjectId: 'accounting', type: 'Лекция', room: '301' },
+    { day: 0, time: '10:45', subjectId: 'taxes', type: 'Практика', room: '304' },
+    { day: 0, time: '12:30', subjectId: 'economics', type: 'Практика', room: '302' },
+    { day: 1, time: '09:00', subjectId: 'finance', type: 'Лекция', room: '303' },
+    { day: 1, time: '10:45', subjectId: 'accounting', type: 'Лабораторная', room: '301' },
+    { day: 1, time: '12:30', subjectId: 'audit', type: 'Практика', room: '305' },
+    { day: 2, time: '09:00', subjectId: 'taxes', type: 'Лекция', room: '304' },
+    { day: 2, time: '10:45', subjectId: 'economics', type: 'Практика', room: '302' },
+    { day: 2, time: '12:30', subjectId: 'english', type: 'Практика', room: '118' },
+    { day: 3, time: '09:00', subjectId: 'audit', type: 'Лекция', room: '305' },
+    { day: 3, time: '10:45', subjectId: 'accounting', type: 'Практика', room: '301' },
+    { day: 4, time: '09:00', subjectId: 'finance', type: 'Практика', room: '303' },
+    { day: 4, time: '10:45', subjectId: 'taxes', type: 'Лабораторная', room: '304' },
+    { day: 5, time: '09:00', subjectId: 'economics', type: 'Практика', room: '302' },
   ],
 ]
 
@@ -131,7 +211,14 @@ export const formatDate = (date: Date) =>
 export const getScheduleForWeek = (date: Date): Lesson[] => {
   const monday = getMonday(date)
   const weekNumber = Math.floor(monday.getTime() / (7 * 24 * 60 * 60 * 1000))
-  const template = weeklyTemplates[Math.abs(weekNumber) % weeklyTemplates.length]
+  const accountId = typeof localStorage === 'undefined' ? '' : localStorage.getItem('rak-current-account') ?? ''
+  const accountNumber = Number(accountId.replace('student-', ''))
+  const specialtyTemplates =
+    accountNumber >= 1 && accountNumber <= 7 ? legalTemplates :
+    accountNumber >= 15 && accountNumber <= 21 ? pastryTemplates :
+    accountNumber >= 22 && accountNumber <= 28 ? accountingTemplates :
+    weeklyTemplates
+  const template = specialtyTemplates[Math.abs(weekNumber) % specialtyTemplates.length]
   return template.map((item) => ({
     ...item,
     date: dayKey(addDays(monday, item.day)),
