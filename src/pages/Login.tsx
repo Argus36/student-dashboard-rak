@@ -38,7 +38,7 @@ export default function Login({ onLogin }: Props) {
           {error && <p className="form-error" role="alert">{error}</p>}
           <button type="submit" className="primary-button login-submit">Войти</button>
         </form>
-        <div className="demo-credentials"><strong>Демонстрационный вход</strong><span>student@rak.demo</span><span>Пароль: student2026</span></div>
+        <div className="demo-credentials"><strong>Демонстрационный вход</strong><span>Пример: student01@rak.demo</span><span>Пароль: QJGQeJUY</span><span>Всего аккаунтов: 28</span></div>
       </section>
       <div className="login-footnote">Демонстрационный прототип · данные хранятся только в этом браузере</div>
     </main>

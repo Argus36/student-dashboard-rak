@@ -10,6 +10,7 @@ import Settings from './pages/Settings'
 import Profile from './pages/Profile'
 import Login from './pages/Login'
 import { initialProfile, initialSettings, notificationsSeed, type DeanNotification, type Page, type StudentProfile, type StudentSettings } from './data'
+import { demoAccounts } from './data/accounts'
 
 const readStored = <T,>(key: string, fallback: T): T => {
   const saved = localStorage.getItem(key)
@@ -33,7 +34,11 @@ export default function App() {
   const [notificationOpen, setNotificationOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [notifications, setNotifications] = useState<DeanNotification[]>(() => readStored('rak-notifications', notificationsSeed))
-  const [profile, setProfile] = useState<StudentProfile>(() => readStored('rak-profile', initialProfile))
+  const [profile, setProfile] = useState<StudentProfile>(() => {
+    const accountId = localStorage.getItem('rak-current-account')
+    const account = demoAccounts.find((item) => item.id === accountId)
+    return account?.profile ?? readStored('rak-profile', initialProfile)
+  })
   const [settings, setSettings] = useState<StudentSettings>(() => readStored('rak-settings', initialSettings))
   const [selectedDate, setSelectedDate] = useState(todayKey)
   const [announcement, setAnnouncement] = useState<DeanNotification | null>(null)
@@ -54,14 +59,21 @@ export default function App() {
   }
 
   const login = (email: string, password: string) => {
-    if (email.toLocaleLowerCase('ru-RU') !== 'student@rak.demo' || password !== 'student2026') return false
+    const account = demoAccounts.find((item) =>
+      item.email.toLocaleLowerCase('ru-RU') === email.toLocaleLowerCase('ru-RU') &&
+      item.password === password,
+    )
+    if (!account) return false
     localStorage.setItem('rak-auth', 'true')
+    localStorage.setItem('rak-current-account', account.id)
+    setProfile(account.profile)
     setAuthenticated(true)
     return true
   }
 
   const logout = () => {
     localStorage.removeItem('rak-auth')
+    localStorage.removeItem('rak-current-account')
     setAuthenticated(false)
     setPage('Главная')
     setNotificationOpen(false)

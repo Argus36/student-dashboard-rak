@@ -7,6 +7,7 @@
 - [Контракт Core API и предлагаемые расширения](./api-contract.md)
 - [UI-kit и правила доступности](./ui-kit.md)
 - [Проверки прототипа](./test-results.md)
+- [Демонстрационные аккаунты студентов](./demo-accounts.md)
 - [UML Activity: вход](./processes/01-login.puml)
 - [UML Activity: расписание](./processes/02-schedule.puml)
 - [UML Activity: успеваемость](./processes/03-grades.puml)
