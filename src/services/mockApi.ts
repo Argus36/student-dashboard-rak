@@ -18,6 +18,7 @@ import {
   notificationsSeed,
   subjects,
 } from '../data'
+import { demoAccounts } from '../data/accounts'
 
 const source = { apiVersion: 'v1' as const, source: 'mock' as const }
 const studentId = 'student-demo-1'
@@ -73,7 +74,12 @@ type MockApi = StudentApi & {
   getNotificationExamples: () => typeof notificationsSeed
 }
 
-const mapLesson = (date: Date): ScheduleResource[] => getScheduleForWeek(date).map((lesson) => {
+const getCurrentGroupCode = () => {
+  const accountId = typeof localStorage === 'undefined' ? null : localStorage.getItem('rak-current-account')
+  return demoAccounts.find((account) => account.id === accountId)?.profile.group
+}
+
+const mapLesson = (date: Date): ScheduleResource[] => getScheduleForWeek(date, getCurrentGroupCode()).map((lesson) => {
   const discipline = disciplines.find((item) => item.id === lesson.subjectId)
   const [hours, minutes] = lesson.time.split(':').map(Number)
   const end = new Date(2000, 0, 1, hours, minutes + 90)

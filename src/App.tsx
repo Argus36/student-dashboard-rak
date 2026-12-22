@@ -99,9 +99,10 @@ export default function App() {
       item.password === password,
     )
     if (!account) return false
+    const savedProfile = readStored<StudentProfile>('rak-profile', initialProfile)
     localStorage.setItem('rak-auth', 'true')
     localStorage.setItem('rak-current-account', account.id)
-    setProfile(account.profile)
+    setProfile({ ...account.profile, photo: savedProfile.photo })
     setAuthenticated(true)
     navigate(location.pathname === '/login' ? '/' : location.pathname || '/')
     return true

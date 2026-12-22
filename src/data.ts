@@ -208,15 +208,23 @@ export const addDays = (date: Date, count: number) => {
 export const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(date)
 
-export const getScheduleForWeek = (date: Date): Lesson[] => {
+export const getScheduleForWeek = (date: Date, groupCode?: string): Lesson[] => {
   const monday = getMonday(date)
   const weekNumber = Math.floor(monday.getTime() / (7 * 24 * 60 * 60 * 1000))
-  const accountId = typeof localStorage === 'undefined' ? '' : localStorage.getItem('rak-current-account') ?? ''
-  const accountNumber = Number(accountId.replace('student-', ''))
+  let resolvedGroupCode = groupCode
+  if (!resolvedGroupCode && typeof localStorage !== 'undefined') {
+    try {
+      const savedProfile = JSON.parse(localStorage.getItem('rak-profile') ?? '{}') as { group?: string }
+      resolvedGroupCode = savedProfile.group
+    } catch {
+      resolvedGroupCode = undefined
+    }
+  }
   const specialtyTemplates =
-    accountNumber >= 1 && accountNumber <= 7 ? legalTemplates :
-    accountNumber >= 15 && accountNumber <= 21 ? pastryTemplates :
-    accountNumber >= 22 && accountNumber <= 28 ? accountingTemplates :
+    resolvedGroupCode?.startsWith('ЮР-') ? legalTemplates :
+    resolvedGroupCode?.startsWith('КОНД-') ? pastryTemplates :
+    resolvedGroupCode?.startsWith('БУХ-') ? accountingTemplates :
+    resolvedGroupCode?.startsWith('ИС-') ? weeklyTemplates :
     weeklyTemplates
   const template = specialtyTemplates[Math.abs(weekNumber) % specialtyTemplates.length]
   return template.map((item) => ({
