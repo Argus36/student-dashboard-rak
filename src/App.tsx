@@ -34,6 +34,7 @@ export default function App() {
   const location = useLocation()
   const [authenticated, setAuthenticated] = useState(() => localStorage.getItem('rak-auth') === 'true')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [notificationOpen, setNotificationOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [notifications, setNotifications] = useState<DeanNotification[]>(() => readStored('rak-notifications', notificationsSeed))
@@ -132,12 +133,18 @@ export default function App() {
   if (!authenticated) return <Login onLogin={login} />
 
   return (
-    <div className={`app-shell ${settings.compactCards ? 'compact' : ''}`}>
-      <Sidebar page={pageTitle} open={sidebarOpen} onClose={() => setSidebarOpen(false)} onNavigate={navigatePage} />
+    <div className={`app-shell ${settings.compactCards ? 'compact' : ''} ${sidebarCollapsed ? 'sidebar-is-collapsed' : ''}`}>
+      <Sidebar page={pageTitle} open={sidebarOpen} collapsed={sidebarCollapsed} onClose={() => {
+        if (window.innerWidth <= 900) setSidebarOpen(false)
+        else setSidebarCollapsed(true)
+      }} onNavigate={navigatePage} />
       <div className="main-shell">
         <Header
           page={pageTitle}
-          onMenu={() => setSidebarOpen(true)}
+          onMenu={() => {
+            if (window.innerWidth <= 900) setSidebarOpen(true)
+            else setSidebarCollapsed(false)
+          }}
           profile={profile}
           notifications={notifications}
           notificationsEnabled={settings.deanNotifications}

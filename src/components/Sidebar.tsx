@@ -4,6 +4,7 @@ import type { Page } from '../data'
 type Props = {
   page: Page
   open: boolean
+  collapsed: boolean
   onClose: () => void
   onNavigate: (page: Page) => void
 }
@@ -15,7 +16,7 @@ const items: Array<{ label: Page; icon: typeof LayoutDashboard }> = [
   { label: 'Мои справки', icon: FileText },
 ]
 
-export default function Sidebar({ page, open, onClose, onNavigate }: Props) {
+export default function Sidebar({ page, open, collapsed, onClose, onNavigate }: Props) {
   const accountItems: Array<{ label: Page; icon: typeof LayoutDashboard }> = [
     { label: 'Профиль студента', icon: UserRound },
     { label: 'Настройки аккаунта', icon: Settings },
@@ -35,7 +36,7 @@ export default function Sidebar({ page, open, onClose, onNavigate }: Props) {
   return (
     <>
       {open && <button className="sidebar-backdrop" aria-label="Закрыть меню" onClick={onClose} />}
-      <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
+      <aside className={`sidebar ${open ? 'sidebar-open' : ''} ${collapsed ? 'sidebar-collapsed' : ''}`}>
         <div className="brand">
           <div className="brand-mark"><GraduationCap size={23} /></div>
           <span>РАК</span>
